@@ -114,13 +114,17 @@ are not retained in the cleaned tables.
 
 ### Gold Layer -- Analytical Data
 
-The Gold layer aggregates qualifying battles by competitive format,
+The Gold layer's main function is to aggregate qualifying battles by competitive format,
 regulation, week, and Pokémon species. Its metrics include usage,
 non-mirror win rates, adjusted win rates, average player ratings, bring
 rates, lead rates, and Terastallization rates.
 
+The Gold layer contains the reference tables used for further analysis. These include battles, moves, pokemon, pokemon_weaknesses, team_pokemon, turn_events, type_chart, and usable.
+
+It also aggregates qualifying battles by competitive format, regulation, week, and Pokémon species. Its calculated metrics include usage, non-mirror win rates, adjusted win rates, average player ratings, bring rates, lead rates, and Terastallization rates.
+
 The Gold outputs are used for further analysis, visualizations, and
-machine learning.
+machine learning.                                                                    
 
 ## 4. Machine Learning and Analysis
 
