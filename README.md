@@ -173,7 +173,7 @@ need to run it locally in VS Code.
 4.  Upload the original project dataset ZIP into that folder. The
     expected file used during development is:
 
-    `Pokemon_ML_Project_Starting_Point.zip`
+    `Pokemon_ML_Project Updated.zip`
 
     The ZIP should be placed in:
 
@@ -221,9 +221,7 @@ the pipeline.
 
 After the required pipeline data has been generated:
 
-1.  Open `pokemon_vgc_dashboard_top_bottom_20.ipynb` or
-    `COMP3610_Group_Dashboard.ipynb` in Google Colab, depending on which
-    dashboard you want to use.
+1.  Open `COMP3610_Group_Dashboard.ipynb` in Google Colab.
 2.  Make sure Google Drive is mounted in the notebook.
 3.  Run the notebook cells from top to bottom.
 4.  Use the dashboard controls to select the competitive format, rating
