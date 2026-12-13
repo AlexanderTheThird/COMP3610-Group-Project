@@ -1,244 +1,319 @@
 # Pokémon VGC Data Analytics Group Project
 
 ## 1. Project Overview
-Our group project focuses on analysing competitive Pokémon VGC (Video Game Championships) battles to identify patterns in Pokémon usage, win rates, team combinations, and overall competitive performance.
 
-The main idea behind the project is to provide useful information that could help a Pokémon coach prepare a player for an upcoming regional tournament. By looking at previous battles and competitive trends, we want to identify which Pokémon are popular, which ones perform well, and which Pokémon could pose a threat to a particular team.
+This group project analyses competitive Pokémon VGC (Video Game
+Championships) battles to identify patterns in Pokémon usage, win rates,
+team combinations, and competitive performance.
 
-Some of the main questions we want to investigate are:
+The project is designed around a coaching scenario: a coach preparing a
+player for a regional tournament wants to understand which Pokémon are
+commonly used, which perform well, what threats they may face, and how
+historical battle data can support preparation.
 
-- Which Pokémon are commonly used in competitive battles?
-- Which Pokémon have higher win rates?
-- Are there certain Pokémon combinations that appear together frequently?
-- Which Pokémon perform well against commonly used teams?
-- What weaknesses might a team have based on its Pokémon typings?
-- Can previous battle data help us predict future Pokémon usage and performance?
+The project investigates questions such as:
 
-To answer these questions, we use Python, DuckDB, SQL, data visualization, and machine learning techniques to process and analyse Pokémon battle data.
+-   Which Pokémon are commonly used in competitive battles?
+-   Which Pokémon have higher win rates?
+-   Which Pokémon combinations frequently appear together?
+-   Which Pokémon perform well against commonly used teams?
+-   What weaknesses might a team have based on its Pokémon typings?
+-   Can historical battle data help predict future Pokémon usage and
+    performance?
 
-## 2. Project Development
-The project started with an initial collection of Pokémon datasets and supporting files. We have kept the original files separately to show where our group started and how the project developed.
+The project uses Python, DuckDB, SQL, data visualization, and machine
+learning.
 
-As the project progressed, we moved towards a more organized data-processing pipeline. This involved extracting battle data, parsing battle logs, cleaning the information, calculating Pokémon statistics, and using machine learning to make predictions.
+## 2. Repository Contents
 
-The original files are included for reference and should not be confused with the current project data or final pipeline.
+The repository contains the original pipeline, an updated pipeline, and
+dashboard notebooks.
 
-## 3. Project Notebooks
-The repository contains the original pipeline, an updated pipeline, and dashboard notebooks. Each notebook has a different purpose.
+### 2.1 Original Pipeline
 
-### 3.1 Original Pipeline Notebook
 **File:** `pokemon_vgc_pipeline.ipynb`
 
-This is the first version of our main data-processing notebook. It contains the initial implementation of the pipeline and the steps we used to work with the Pokémon battle data.
+This is the first version of the main data-processing notebook. It
+documents the initial implementation of the pipeline and the group's
+early work with the Pokémon battle data.
 
-Some of the main tasks performed in this notebook include:
+It includes raw data extraction, Parquet conversion, battle-log parsing,
+data cleaning, structured battle/team/event tables, Pokémon usage and
+win-rate calculations, machine learning, SHAP analysis, and
+team-composition analysis.
 
-- Extracting raw Pokémon battle data.
-- Converting the data into Parquet format.
-- Parsing Pokémon Showdown battle logs.
-- Cleaning and organizing battle information.
-- Creating structured tables for battles, team Pokémon, and turn events.
-- Calculating Pokémon usage and win rates.
-- Training machine learning models.
-- Using SHAP to understand which features influence model predictions.
-- Analysing Pokémon team combinations and competitive trends.
+### 2.2 Updated Pipeline
 
-### 3.2 Updated Pipeline Notebook
 **File:** `pokemon_vgc_pipeline_updated_cleanvrs.ipynb`
 
-This is the improved version of our original pipeline. We kept the main processing steps but made changes to improve data handling, validation, and analysis.
+This is the improved version of the original pipeline and should be used
+for the main data-processing workflow.
 
-Some of the improvements include:
+Changes include improved ZIP-file detection and error messages,
+diagnostic checks, rating validation and outlier inspection, schema
+profiling, additional feature engineering, and expanded team-composition
+analysis.
 
-- **ZIP File Detection:** The notebook searches Google Drive for matching ZIP files instead of depending entirely on one fixed filename.
-- **Error Handling:** Added clearer error messages and directory listings to help identify missing files.
-- **Diagnostic Checks:** Added checks to display available ZIP files and their sizes.
-- **Rating Cleaning:** Updated the rating validation to accept values between 100 and 3000 while excluding the known rating value of 1.
-- **Outlier Inspection:** Added a query to help investigate unusual rating records.
-- **Schema Profiling:** Added a summary showing column data types, missing values, and null percentages.
-- **Feature Engineering:** Added information about Pokémon statistics, types, and the strength of their usual teammates.
-- **Team Composition Analysis:** Expanded the work on Pokémon combinations and team-level information.
+### 2.3 Top vs Bottom 20 Dashboard
 
-This is the updated version of the original pipeline and should be used instead of the first version when running the main processing workflow.
-
-### 3.3 Top vs Bottom 20 Dashboard
 **File:** `pokemon_vgc_dashboard_top_bottom_20.ipynb`
 
-This notebook contains an interactive dashboard that compares the most-used Pokémon against the least-used Pokémon. Users can change the competitive format, rating group, and minimum number of games required for matchup comparisons. When fewer than 40 Pokémon are available, the dashboard uses smaller, non-overlapping groups.
+This notebook contains an interactive dashboard comparing the most-used
+Pokémon with the least-used Pokémon. Users can change the competitive
+format, rating group, and minimum number of games required for matchup
+comparisons.
 
-The dashboard includes:
+The dashboard includes usage and non-mirror win-rate comparisons,
+historical threat scores, opposing Pokémon performance, and the most
+frequently logged moves.
 
-**Usage Comparison**
-Shows the Top and Bottom usage groups based on how many team sheets each Pokémon appears on. Usage is calculated as the percentage of team sheets containing that Pokémon.
+### 2.4 Final Dashboard and Team Threat Analysis
 
-**Win-Rate Comparison**
-Compares the non-mirror win rates of Pokémon in both groups. Mirror matches are excluded because both teams using the same Pokémon would make the comparison less useful. A 50% reference line is included. Pokémon with no non-mirror games have no displayed win rate.
-
-**Historical Threat**
-Calculates a threat score using Pokémon usage multiplied by its non-mirror win rate. This helps identify Pokémon that are both frequently used and successful.
-
-**Opposing Pokémon Performance**
-Compares how opposing Pokémon perform against teams containing members of the Top and Bottom usage groups. The dashboard also calculates the difference between the two win rates, in percentage points. Users can set a minimum number of games for these comparisons.
-
-**Most Frequently Used Moves**
-Displays the five most frequently logged moves for each Pokémon. It includes the total number of move uses and the number of distinct battles in which each move appeared. Repeated uses of a move within the same battle count separately toward total uses.
-
-### 3.4 Final Dashboard and Team Threat Analysis
 **File:** `COMP3610_Group_Dashboard.ipynb`
 
-This is the combined project notebook containing the data pipeline and the final dashboard developed by our group.
+This notebook contains the combined project pipeline and final
+dashboard, including a feature for analysing a user's selected Pokémon
+team.
 
-Along with the Top vs Bottom usage comparison, it includes an additional feature that allows users to analyse their own Pokémon team.
+Users can select between one and six Pokémon and filter the analysis by
+competitive format, player rating group, and opposing Pokémon type. The
+dashboard examines team type effectiveness, historical threats from
+commonly used Pokémon, super-effective opposing moves, and utility or
+disruption moves.
 
-**Team Selection**
-Users can select between one and six Pokémon using searchable input fields. The dashboard also allows users to clear their selections and prevents duplicate Pokémon from being selected.
+The team analysis uses historical data and base Pokémon typings. It does
+not currently model every battle mechanic, including abilities, held
+items, and Terastallization. Results should therefore be treated as a
+starting point for preparation rather than a complete battle simulation.
 
-**Dashboard Filters**
-The team analysis can be adjusted using:
+## 3. Data Processing Pipeline
 
-- Competitive format.
-- Player rating group.
-- Opposing Pokémon type.
+The main pipeline uses a Bronze, Silver, and Gold structure.
 
-**Team Type Effectiveness**
-The dashboard examines the selected team's type weaknesses using Pokémon type-effectiveness information. It identifies type matchups where an opposing attack could be super effective.
+### Bronze Layer -- Raw Data
 
-**Historical Threat Analysis**
-The dashboard compares the selected team against the Top 20 most-used Pokémon. It displays their historical usage, non-mirror win rates, and threat scores.
+The Bronze layer extracts and standardises the original replay records.
+The notebook reads supported CSV, compressed CSV, Parquet, and JSONL
+inputs in batches, checks required fields, removes duplicate battle IDs,
+and writes the retained replay rows as Parquet files.
 
-It also identifies how many members of the selected team may be vulnerable to the observed moves of these commonly used Pokémon.
+### Silver Layer -- Parsed Data
 
-**Super-Effective Opposing Moves**
-The dashboard examines the five most frequently logged moves of the Top 20 Pokémon and identifies physical or special moves that are super effective against the selected team's typings.
+The replay logs are parsed into three main datasets:
 
-**Utility and Disruption Moves**
-It also displays potentially useful moves that may affect a battle through disruption or utility, even when they are not necessarily super effective against the selected team.
+-   **`battles`:** Information about individual battles, including
+    outcomes, ratings, formats, and timestamps.
+-   **`team_pokemon`:** Pokémon recorded for each player in a battle,
+    including species and related team information.
+-   **`turn_events`:** Events extracted from battle logs, including turn
+    numbers, event types, and associated Pokémon.
 
-This gives the coach another way to examine possible threats and prepare for commonly used Pokémon.
+The datasets are connected through `battle_id`. Player names are
+replaced with salted hashes in the cleaned data, and Pokémon nicknames
+are not retained in the cleaned tables.
 
-The team analysis is based on historical data and base Pokémon typings. It does not currently model abilities, held items, Terastallization, or exceptional move mechanics, so the results should be treated as a starting point for team preparation rather than a complete battle simulation.
+### Gold Layer -- Analytical Data
 
-## 4. Data Processing Pipeline
-Our main notebook uses a Bronze, Silver, and Gold structure to organize the data as it moves through the pipeline.
+The Gold layer aggregates qualifying battles by competitive format,
+regulation, week, and Pokémon species. Its metrics include usage,
+non-mirror win rates, adjusted win rates, average player ratings, bring
+rates, lead rates, and Terastallization rates.
 
-**Bronze Layer – Raw Data**
-This is where the original battle records are extracted and prepared. The raw records are converted into Parquet files so they can be processed more efficiently.
+The Gold outputs are used for further analysis, visualizations, and
+machine learning.
 
-**Silver Layer – Cleaned Data**
-The battle logs are parsed and organized into three main tables:
+## 4. Machine Learning and Analysis
 
-- **Battles:** Stores information about individual battles, including ratings, formats, winners, and timestamps.
-- **Team Pokémon:** Stores the Pokémon used by each player and their related battle information.
-- **Turn Events:** Stores events recorded during battles, including moves and other actions.
+The project includes three weekly forecasting models:
 
-Player names are replaced with salted hashes in the cleaned data, and Pokémon nicknames are not retained in the cleaned tables.
+-   **Model A -- Usage Prediction:** Estimates a Pokémon's usage in the
+    following week.
+-   **Model B -- Win-Rate Prediction:** Estimates a Pokémon's win rate
+    in the following week.
+-   **Model C -- Combined Threat Prediction:** Combines predicted usage
+    and win rate to estimate an overall threat measure.
 
-**Gold Layer – Analytical Data**
+The forecasting data is split chronologically: the earliest 60% of weeks
+are used for training, the next 20% for validation, and the latest 20%
+for testing. Model predictions are compared with simpler baselines to
+assess whether machine learning improves the results.
 
-The cleaned information is used to calculate Pokémon statistics within different competitive formats. These include:
+Other analysis includes:
 
-- Pokémon usage percentages.
-- Non-mirror win rates.
-- Adjusted win rates.
-- Average player ratings.
-- Lead rates.
-- Terastallization rates.
+-   **SHAP analysis:** Helps explain which features influence model
+    predictions. SHAP explanations do not establish cause and effect.
+-   **Match-win prediction:** Predicts individual battle outcomes using
+    information available before a battle, including player rating
+    differences and team Pokémon. Results are compared with a
+    rating-based baseline.
+-   **Team-composition analysis:** Uses co-occurrence analysis and a
+    network graph to explore Pokémon combinations and changes in team
+    patterns over time.
+-   **Coach view:** Summarises commonly used Pokémon, frequently
+    occurring pairs, and performance against popular Pokémon, including
+    game counts and confidence ranges.
 
-The results from this layer are used for further analysis, visualizations, and machine learning.
+## 5. How to Run the Project
 
-## 5. Machine Learning and Analysis
-We use machine learning to investigate whether previous competitive data can help predict future Pokémon performance.
+The main pipeline is designed to run in **Google Colab**. You do not
+need to run it locally in VS Code.
 
-The project includes three main prediction models:
+### 5.1 Prepare Google Drive
 
-- **Model A – Usage Prediction:** Predicts how frequently a Pokémon may be used in the following week.
-- **Model B – Win-Rate Prediction:** Predicts a Pokémon's win rate for the following week.
-- **Model C – Combined Threat Prediction:** Combines predicted usage and win rate to estimate a Pokémon's overall threat.
+1.  Sign in to the Google account you intend to use for Colab.
 
-The data is split chronologically, with the earliest 60% of weeks used for training, the next 20% for validation, and the latest 20% for testing. This allows us to evaluate the models using later data rather than randomly mixing the dates.
+2.  Open [Google Drive](https://drive.google.com).
 
-We also compare the predictions against simpler baselines to check whether the machine learning models actually improve on the results.
+3.  Create a folder in **My Drive** named `Pokemon_ML_Project`.
 
-### SHAP Analysis
-We use SHAP to better understand the machine learning models and identify which features have the greatest influence on their predictions.
+4.  Upload the original project dataset ZIP into that folder. The
+    expected file used during development is:
 
-It is applied to the usage and win-rate forecasting models, as well as additional models that focus on Pokémon attributes and competitive context.
+    `Pokemon_ML_Project_Starting_Point.zip`
 
-This helps us investigate whether factors such as Pokémon base stats, types, previous usage, win rates, and teammate information influence the predictions.
+    The ZIP should be placed in:
 
-SHAP explains how the model makes its predictions, but it does not prove that a particular feature causes a Pokémon to perform better.
+    `My Drive/Pokemon_ML_Project/`
 
-### Match-Win Prediction
-We also developed a model to predict individual battle outcomes using information available before a battle begins.
+5.  Do not upload the private `salt.txt` file or raw data archives to
+    the public GitHub repository.
 
-The model considers player rating differences and the Pokémon on each player's team. Its results are compared against a simpler baseline that predicts the winner based on which player has the higher rating.
+The updated pipeline searches Google Drive for a matching Pokémon ZIP
+archive. If more than one matching ZIP is present, check the path
+printed by the notebook to confirm that it selected the intended
+archive.
 
-### Team Composition Analysis
-Another part of the project looks at Pokémon combinations and how often certain Pokémon appear together on teams.
+### 5.2 Open the Updated Pipeline in Google Colab
 
-We use co-occurrence analysis and a network graph to explore these relationships. The analysis also compares team patterns from earlier and later periods to identify possible changes in competitive team styles.
+1.  Open [Google Colab](https://colab.research.google.com/).
+2.  Open `pokemon_vgc_pipeline_updated_cleanvrs.ipynb`. You can open it
+    from the repository using Colab's **GitHub** tab, or upload/open the
+    notebook from your computer or Google Drive.
+3.  Confirm that you are signed in to the same Google account where you
+    uploaded the dataset ZIP.
+4.  Run the notebook's Google Drive mounting cell when prompted. It
+    should connect Drive at `/content/drive`.
 
-### Coach View
-The pipeline includes a coach view that allows users to select a competitive format and rating group.
+### 5.3 Run the Pipeline
 
-It provides:
+1.  Start with the updated pipeline notebook:
+    `pokemon_vgc_pipeline_updated_cleanvrs.ipynb`.
+2.  Use **Runtime → Run all** to execute the notebook from top to
+    bottom. You can also run cells individually in order.
+3.  For the first run, leave `SAMPLE = 0.10`. This processes a 10%
+    sample so you can check that the pipeline runs successfully.
+4.  After confirming that the sample run works, change `SAMPLE = 1.0` in
+    the notebook's configuration cell and run the notebook again from
+    the beginning to process the full available dataset.
+5.  Allow the notebook to finish. Processing the full dataset may take
+    longer and requires more Colab memory and runtime.
 
-- A list of the most-used Pokémon.
-- Frequently occurring Pokémon pairs.
-- Pokémon that have performed well against the six most-used Pokémon.
-- Win rates with their number of games and 95% confidence ranges.
+The notebook extracts and processes data in its Colab working directory.
+It saves persistent outputs to the `pokemon_pipeline` folder in Google
+Drive, including the DuckDB database and analytical outputs generated by
+the pipeline.
 
-This gives the coach additional information when deciding which Pokémon to prepare for.
+### 5.4 Run the Dashboards
+
+After the required pipeline data has been generated:
+
+1.  Open `pokemon_vgc_dashboard_top_bottom_20.ipynb` or
+    `COMP3610_Group_Dashboard.ipynb` in Google Colab, depending on which
+    dashboard you want to use.
+2.  Make sure Google Drive is mounted in the notebook.
+3.  Run the notebook cells from top to bottom.
+4.  Use the dashboard controls to select the competitive format, rating
+    group, Pokémon team, or other available filters.
+
+The final dashboard notebook includes the team's Pokémon threat-analysis
+features. If a dashboard reports that a required data file or database
+is missing, run the updated pipeline first and check that its outputs
+were saved in `My Drive/pokemon_pipeline`.
+
+### 5.5 Where the Outputs Are Saved
+
+The pipeline uses temporary working folders in the Colab environment for
+extraction and processing. Persistent outputs are saved in:
+
+`My Drive/pokemon_pipeline/`
+
+The exact outputs depend on which notebook cells have been run. They may
+include the DuckDB database, weekly analytical Parquet data, forecast
+results, and SHAP outputs.
+
+**Important:** Colab's local runtime storage is temporary. Keep the
+persistent results in Google Drive if you need them after the Colab
+session ends.
 
 ## 6. Technologies Used
-Technology	                How We Used It
-Python	                    Used to build the project and process the Pokémon battle data.
-Google Colab	            Used to run our notebooks and access files stored in Google Drive.
-Pandas and NumPy	        Used to clean the data and carry out calculations.
-DuckDB and SQL	            Used to store, query, and analyse the battle data.
-Parquet	                    Used to save the processed data in a more efficient format.
-LightGBM	                Used to build models that predict Pokémon usage and performance.
-Scikit-learn	            Used for preparing data, training models, and checking their performance.
-SHAP	                    Used to see which factors influenced the models' predictions.
-Matplotlib and Seaborn	    Used to create graphs and display the results.
-NetworkX	                Used to look at which Pokémon commonly appear together on teams.
-IPywidgets	                Used to add dropdowns, filters, and other interactive features to the dashboard.
-Pytest	                    Used to test parts of the data processing pipeline.
+  Technology                          How it is used
+  
+  Python                              Main programming language for the
+                                      project and data pipeline.
 
-## 7. How to Run the Project
-The main pipeline is designed to run using Google Colab.
+  Google Colab                        Runs the notebooks and connects to
+                                      files stored in Google Drive.
 
-1. Open `pokemon_vgc_pipeline_updated_cleanvrs.ipynb` or `COMP3610_Group_Dashboard.ipynb` in Google Colab.
-2. Connect your Google Drive when prompted.
-3. Make sure the required Pokémon battle data ZIP archive is available in Google Drive.
-4. Run the notebook cells from top to bottom.
-5. For an initial test, keep `SAMPLE = 0.10` to process a sample of the battles.
-6. Once the pipeline has been tested, change `SAMPLE = 1.0` to process the full dataset.
-7. Review the generated data, statistics, visualizations, and machine learning results.
+  Pandas and NumPy                    Data cleaning, transformation, and
+                                      calculations.
 
-The pipeline saves processed data and analytical outputs in a `pokemon_pipeline` directory in Google Drive. These include the DuckDB database, weekly analytical data, forecast results, and SHAP outputs.
+  DuckDB and SQL                      Querying and analysing structured
+                                      battle data.
 
-The final dashboard is included in `COMP3610_Group_Dashboard.ipynb`. Run the notebook in order so that the required data and database tables are available before using the dashboard.
+  Parquet                             Storing processed data in a
+                                      column-oriented format.
 
-## 8. Limitations and Data Privacy
-There are some limitations to consider when interpreting our results:
+  LightGBM                            Building prediction models.
 
-- Pokémon Showdown replays are saved by players voluntarily, so they may not represent every competitive battle.
-- Some battle records may contain missing ratings or incomplete information.
-- Many battles end in forfeits, so the pipeline applies filtering rules when deciding which battles are suitable for analysis.
-- There are gaps in the available dates, which can affect predictions for future weeks.
-- Pokémon win rates can be affected by teammates and player decisions, not just the individual Pokémon.
-- Predictions are based on historical data and cannot guarantee future competitive performance.
-- The team threat dashboard uses base typing and observed moves. It does not account for every battle mechanic.
-- SHAP helps explain model predictions, but it does not prove cause and effect.
+  Scikit-learn                        Data preparation, model training,
+                                      and evaluation.
 
-We also take data privacy into consideration. Player names are replaced with salted hashes in the cleaned Silver data. However, raw ZIP archives and Bronze-layer files may still contain player names.
+  SHAP                                Explaining model predictions.
 
-For this reason, raw data archives, Bronze files, and the private `salt.txt` file should not be uploaded to a public repository.
+  Matplotlib and Seaborn              Creating visualizations.
 
-## 9. Project Documentation
-The repository includes the original and updated pipeline notebooks, dashboard notebooks, and supporting project documentation.
+  NetworkX                            Exploring Pokémon co-occurrence and
+                                      team relationships.
 
-These files show how our group developed the project, improved the data-processing workflow, and added further analysis and dashboard features.
+  IPywidgets                          Providing interactive dashboard
+                                      controls.
 
-Together, they provide an overview of the work completed, from the initial data-processing steps to the final dashboard and team threat analysis.
+  Pytest                              Testing parts of the
+                                      data-processing pipeline.
+  
+## 7. Limitations and Data Privacy
+
+The results should be interpreted with the following limitations in
+mind:
+
+-   Pokémon Showdown replays are submitted voluntarily and may not
+    represent every competitive battle.
+-   Some records may contain missing ratings or incomplete information.
+-   The pipeline applies filtering rules to exclude battles that do not
+    meet the project's analysis requirements.
+-   Gaps in the available dates can affect weekly forecasting.
+-   A Pokémon's win rate may be affected by its teammates and player
+    decisions, not only by the Pokémon itself.
+-   Predictions use historical data and cannot guarantee future
+    competitive performance.
+-   The team threat dashboard uses base typings and observed moves; it
+    does not account for every battle mechanic.
+-   SHAP helps explain model predictions but does not prove that a
+    feature causes a particular outcome.
+
+Player names are replaced with salted hashes in the cleaned Silver data.
+However, raw ZIP archives and Bronze-layer files may still contain
+player names. Do not commit or publicly share raw archives, Bronze
+files, or the private `salt.txt` file.
+
+## 8. Project Development and Documentation
+
+The repository retains the original pipeline to show the group's
+starting point and development process. The updated pipeline should be
+used for the main workflow. The dashboard notebooks provide additional
+ways to explore Pokémon usage, performance, team combinations, and
+potential threats.
+
+The notebooks and supporting documentation together describe the
+project's development from the initial data-processing implementation to
+the updated pipeline and coach-focused dashboard.
